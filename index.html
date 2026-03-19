@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUNO AI MUSIC EMPIRE – PRO ERA</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color: white;
+    padding: 20px;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+}
+select, textarea, button {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+}
+button {
+    background: #00c9ff;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover {
+    background: #92fe9d;
+}
+.result {
+    background: #000;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🎧 SUNO AI MUSIC EMPIRE – PRO ERA</h1>
+
+<h3>🎤 Artist (Reference Only)</h3>
+<select id="artist"></select>
+
+<h3>🎼 Style</h3>
+<select id="style"></select>
+
+<h3>✍️ Songwriter</h3>
+<select id="writer"></select>
+
+<h3>🎚️ Producer</h3>
+<select id="producer"></select>
+
+<h3>💡 Idea</h3>
+<textarea id="prompt" placeholder="เช่น ความรักในคืนฝน"></textarea>
+
+<button onclick="generate()">🔥 Generate</button>
+<button onclick="randomAll()">🎲 AI Random GOD MODE</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+
+// ===== ARTISTS (รวมทุกยุค) =====
+const artists = [
+
+/* Modern */
+"Taylor Swift","Ed Sheeran","Adele","The Weeknd","Drake",
+
+/* 90s */
+"Nirvana","Backstreet Boys","Spice Girls","Mariah Carey","Oasis",
+"Radiohead","2Pac","Notorious B.I.G.","Celine Dion","Whitney Houston",
+
+/* 80s */
+"Michael Jackson","Madonna","Prince","Whitney Houston 80s","Bon Jovi",
+"Guns N Roses","U2","A-ha","George Michael","Phil Collins",
+
+/* 70s */
+"Bee Gees","ABBA","Queen","Elton John","David Bowie",
+"Fleetwood Mac","Eagles","Pink Floyd","Led Zeppelin","Carpenters",
+
+/* 60s */
+"The Beatles","The Rolling Stones","Elvis Presley 60s","The Beach Boys","Aretha Franklin",
+"Bob Dylan","The Supremes","The Doors","Simon & Garfunkel","Otis Redding",
+
+/* 50s */
+"Elvis Presley","Chuck Berry","Little Richard","Buddy Holly","Ray Charles",
+"Fats Domino","Jerry Lee Lewis","Sam Cooke","Bo Diddley","Bill Haley"
+];
+
+// ===== STYLES =====
+const styles = [
+"Pop","Rock","Jazz","Hip-Hop","Classical","EDM","Lo-fi","Synthwave",
+
+/* 90s */
+"Grunge","Britpop","90s R&B","Boom Bap","Eurodance","Alt Rock 90s","New Jack Swing","Trip Hop","90s House","Gangsta Rap",
+
+/* 80s */
+"Synthpop","New Wave","Disco 80s","Hair Metal","Electro Funk","Hi-NRG","80s Ballad","Post Punk","Freestyle","Italo Disco",
+
+/* 70s */
+"Disco","Funk","Classic Rock","Prog Rock","Soft Rock","Motown","Soul 70s","Psychedelic Rock","Glam Rock","Folk Rock",
+
+/* 60s */
+"Rock n Roll","Motown 60s","Surf Rock","Folk","Blues Rock","Soul 60s","British Invasion","Garage Rock","Psychedelic 60s","Doo-Wop",
+
+/* 50s */
+"Rockabilly","Jump Blues","Swing","Traditional Pop","Early R&B","Boogie Woogie","Vocal Jazz","Crooner","Gospel 50s","Country Classic"
+];
+
+// ===== WRITERS =====
+const writers = [
+"Modern Pop Hook","Emotional Ballad Writer","Minimal Dark Style",
+
+/* 90s */
+"90s Pop Ballad Writer","Grunge Lyricist","HipHop Storyteller 90s","R&B Romantic 90s","Alt Rock Writer","Soul Writer 90s","Britpop Lyricist",
+
+/* 80s */
+"80s Hit Hook Writer","Synthpop Writer","Power Ballad Specialist","Disco Lyricist","Rock Anthem Writer","Funk Groove Writer","New Wave Writer","Romantic 80s Writer","Electro Lyricist","Pop Funk Writer",
+
+/* 70s */
+"Classic Rock Writer","Disco Songwriter","Soul 70s Writer","Folk Storyteller","Psychedelic Writer","Soft Rock Lyricist","Motown Writer","Ballad 70s","Funk Writer","Progressive Writer",
+
+/* 60s */
+"Beat Era Writer","Motown Lyricist","Folk 60s Writer","Soul Classic Writer","Rock 60s Writer","Blues Lyricist","Pop 60s Writer","Garage Writer","Doo-Wop Writer","Classic Ballad Writer",
+
+/* 50s */
+"Rockabilly Writer","Blues Storyteller","Jazz Vocal Writer","Crooner Style","Gospel Writer","Early Pop Writer","Swing Lyricist","Country Writer","R&B 50s Writer","Classic Love Song Writer"
+];
+
+// ===== PRODUCERS =====
+const producers = [
+"Modern Clean Mix","Streaming Mastering","Hi-End Pop Production",
+
+/* 90s */
+"90s Analog Warm","Boom Bap Producer","R&B 90s Producer","Grunge Raw Mix","Eurodance Producer","Alt Rock Producer","HipHop 90s","Soul Producer 90s","House 90s","Rap Producer 90s",
+
+/* 80s */
+"80s Analog Tape","Synth Heavy Producer","Gated Reverb Mix","Disco Producer 80s","Electro Funk Producer","Rock Arena Producer","Ballad Producer 80s","New Wave Producer","Pop Producer 80s","Hi-NRG Producer",
+
+/* 70s */
+"70s Analog Warm","Tape Saturation","Disco Producer 70s","Funk Groove Producer","Rock Producer 70s","Soul Producer 70s","Motown Producer","Psychedelic Producer","Soft Rock Producer","Live Band Producer",
+
+/* 60s */
+"Mono Vintage Mix","Motown Producer 60s","Soul Producer 60s","Rock Producer 60s","Blues Producer","Folk Producer","Garage Producer","Pop Producer 60s","Classic Ballad Producer","Orchestra Producer",
+
+/* 50s */
+"Vintage Mono","Tape Recording","Rockabilly Producer","Jazz Producer 50s","Swing Producer","Gospel Producer","Country Producer 50s","Early Pop Producer","Blues Producer 50s","R&B Producer 50s"
+];
+
+// ===== INIT =====
+function populate(id, arr){
+    const el = document.getElementById(id);
+    arr.forEach(v=>{
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = v;
+        el.appendChild(opt);
+    });
+}
+populate("artist", artists);
+populate("style", styles);
+populate("writer", writers);
+populate("producer", producers);
+
+// ===== UTILS =====
+function randomPick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+// ===== GENERATORS =====
+function generateArtist(){
+    return randomPick(["Neon","Nova","Echo","Luna","Orion"])+" "+randomPick(["Dream","Pulse","Sky","Wave"]);
+}
+function generateTitle(){
+    return randomPick(["Midnight","Broken","Golden"])+" "+randomPick(["Heart","Dream","Sky"]);
+}
+function generateLyrics(idea){
+return `[Verse]\n${idea}\n[Chorus]\nEmotional hook repeating`;
+}
+function buildStyle(style, writer, producer){
+return `
+GENRE: ${style}
+SONGWRITING: ${writer}
+PRODUCTION: ${producer}
+AUDIO: audiophile, 24bit, 96kHz, hi-res, wide stereo, dynamic range
+`;
+}
+
+// ===== MAIN =====
+function generate(){
+    const style = styleEl.value;
+    const writer = writerEl.value;
+    const producer = producerEl.value;
+    const idea = promptEl.value;
+
+    const song = generateTitle();
+    const artist = generateArtist();
+
+    document.getElementById("result").innerText =
+`🎤 ARTIST:
+${artist}
+
+🎵 SONG:
+${song}
+
+🎧 SUNO PROMPT:
+${buildStyle(style,writer,producer)}
+
+🎤 LYRICS:
+${generateLyrics(idea)}
+`;
+}
+
+// ===== RANDOM =====
+function randomAll(){
+    artistEl.value = randomPick(artists);
+    styleEl.value = randomPick(styles);
+    writerEl.value = randomPick(writers);
+    producerEl.value = randomPick(producers);
+    promptEl.value = "ความรักในคืนฝน";
+    generate();
+}
+
+// ===== REFS =====
+const artistEl = document.getElementById("artist");
+const styleEl = document.getElementById("style");
+const writerEl = document.getElementById("writer");
+const producerEl = document.getElementById("producer");
+const promptEl = document.getElementById("prompt");
+
+</script>
+
+</body>
+</html>
